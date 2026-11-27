@@ -5,3 +5,6 @@ logs/
 monitoreo/laboratorio/
 monitoreo/respaldos/
 *.key
+monitoreo/logs/
+monitoreo/reportes/
+zap/reportes/*.json

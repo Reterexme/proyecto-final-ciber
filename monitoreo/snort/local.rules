@@ -1,0 +1,28 @@
+# =====================================================================
+# Reglas Snort - Clinica Alameda Norte (laboratorio)
+# Cada regla indica la tecnica MITRE ATT&CK relacionada en el mensaje.
+# SIDs locales: 1000001 en adelante (rango reservado para reglas propias).
+# =====================================================================
+
+# --- Reconocimiento ---------------------------------------------------
+# Muchos SYN desde el mismo origen en poco tiempo = escaneo de puertos (nmap)
+alert tcp any any -> $HOME_NET any (msg:"RECON Escaneo de puertos [T1046]"; flags:S; detection_filter:track by_src, count 20, seconds 5; classtype:attempted-recon; sid:1000001; rev:1;)
+
+# Intento de conexion a SMB: tipico de ransomware buscando moverse lateralmente
+alert tcp any any -> $HOME_NET 445 (msg:"LATERAL Intento de conexion SMB 445 [T1021.002]"; flags:S; classtype:attempted-admin; sid:1000002; rev:1;)
+
+# Busqueda de archivos sensibles en el servidor web
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"RECON Busqueda de archivo sensible .env [T1595]"; flow:to_server,established; content:"GET /.env"; classtype:attempted-recon; sid:1000003; rev:1;)
+
+# --- Ataques a la aplicacion web (T1190) -------------------------------
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB SQL Injection UNION SELECT [T1190]"; flow:to_server,established; content:"UNION"; nocase; content:"SELECT"; nocase; distance:0; classtype:web-application-attack; sid:1000010; rev:1;)
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB SQL Injection comilla y comentario en login [T1190]"; flow:to_server,established; content:"POST /login"; content:"usuario="; content:"%27"; distance:0; content:"--"; distance:0; classtype:web-application-attack; sid:1000011; rev:1;)
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB XSS etiqueta script [T1190]"; flow:to_server,established; content:"script"; nocase; pcre:"/(<|%3C)\s*script/i"; classtype:web-application-attack; sid:1000012; rev:1;)
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB XSS manejador onerror [T1190]"; flow:to_server,established; content:"onerror"; nocase; classtype:web-application-attack; sid:1000013; rev:1;)
+
+# --- Credenciales -------------------------------------------------------
+# 5 o mas POST a /login en 60 s desde el mismo origen = fuerza bruta
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"AUTH Posible fuerza bruta en /login [T1110]"; flow:to_server,established; content:"POST /login"; detection_filter:track by_src, count 5, seconds 60; classtype:attempted-user; sid:1000020; rev:1;)
+
+# --- Enumeracion de objetos (IDOR/BOLA) --------------------------------
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"WEB Enumeracion de expedientes por API [T1190]"; flow:to_server,established; content:"GET /api/pacientes/"; detection_filter:track by_src, count 4, seconds 30; classtype:web-application-activity; sid:1000030; rev:1;)
