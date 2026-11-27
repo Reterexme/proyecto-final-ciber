@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Clinica Alameda Norte - Portal</title>
+<link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+<header>
+  <strong>Clinica Alameda Norte &middot; Portal de pacientes <span class="tag seguro">SEGURA</span></strong>
+  <nav>
+    {% if session.usuario %}
+      <span>{{ session.usuario }} ({{ session.rol }})</span>
+      <a href="/panel">Panel</a><a href="/medicos">Medicos</a><a href="/mensajes">Mensajes</a><a href="/logout">Salir</a>
+    {% endif %}
+  </nav>
+</header>
+<main>{% block contenido %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Mensajes a la clinica</h2>
+<form method="post" action="/mensajes">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <textarea name="contenido" id="contenido" rows="3" placeholder="Escribe tu mensaje"></textarea>
+  <button type="submit" id="enviar">Enviar</button>
+</form>
+{% for m in filas %}
+<div class="msg"><strong>{{ m.autor }}</strong> <small>{{ m.fecha }}</small><br>{{ m.contenido }}</div>
+{% endfor %}
+{% endblock %}

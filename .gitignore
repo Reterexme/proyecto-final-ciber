@@ -1,0 +1,7 @@
+__pycache__/
+*.db
+logs/
+.venv/
+monitoreo/laboratorio/
+monitoreo/respaldos/
+*.key

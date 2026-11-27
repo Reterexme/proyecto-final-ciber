@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Buscar medicos</h2>
+<form method="get" action="/medicos">
+  <input name="q" value="" placeholder="Especialidad, p. ej. Cardiologia"><button>Buscar</button>
+</form>
+{% if q %}<p>Resultados para: {{ q|safe }}</p>{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<table><tr><th>Medico</th><th>Especialidad</th></tr>
+{% for f in filas %}<tr><td>{{ f[0] }}</td><td>{{ f[1] }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

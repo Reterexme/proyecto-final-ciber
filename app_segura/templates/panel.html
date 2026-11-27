@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Bienvenido, {{ session.usuario }}</h2>
+<p>Rol: <strong>{{ session.rol }}</strong></p>
+{% if session.paciente_id %}
+<p><a href="/expediente/{{ session.paciente_id }}">Ver mi expediente</a> &middot;
+   <a href="/api/pacientes/{{ session.paciente_id }}">Mi expediente (API JSON)</a></p>
+{% endif %}
+<p><a href="/medicos">Buscar medicos por especialidad</a> &middot; <a href="/mensajes">Mensajes a la clinica</a></p>
+{% endblock %}

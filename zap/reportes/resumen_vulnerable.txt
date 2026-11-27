@@ -1,0 +1,48 @@
+[a] ZAP 2.16.1 - nueva sesion para http://127.0.0.1:5000
+[b] Navegando la aplicacion a traves del proxy de ZAP (usuario ana.torres)
+[c] Spider
+    URLs encontradas: 13
+[d] Escaneo pasivo
+[d] Escaneo activo (puede tardar varios minutos)
+
+[e] Resumen de alertas para http://127.0.0.1:5000
+  High          Cross Site Scripting (Persistent)
+                  /mensajes  [param: contenido]
+  High          Cross Site Scripting (Reflected)
+                  /medicos?q=%3C%2Fp%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Cp%3E  [param: q]
+                  /mensajes  [param: contenido]
+                  /mensajes  [param: csrf]
+  High          SQL Injection
+                  /login  [param: usuario]
+                  /medicos?q=ZAP%27+AND+%271%27%3D%271%27+--+  [param: q]
+  Medium        Absence of Anti-CSRF Tokens
+                  /login
+                  /mensajes
+  Medium        Content Security Policy (CSP) Header Not Set
+                  /api
+                  /api/pacientes
+                  /expediente
+  Medium        Missing Anti-clickjacking Header
+                  /expediente/1  [param: x-frame-options]
+                  /login  [param: x-frame-options]
+                  /medicos?q=Cardiologia  [param: x-frame-options]
+  Low           Cookie No HttpOnly Flag
+                  /login  [param: session]
+  Low           Cookie without SameSite Attribute
+                  /login  [param: session]
+  Low           Server Leaks Version Information via "Server" HTTP Response Header Field
+                  
+                  /api
+                  /api/pacientes
+  Low           X-Content-Type-Options Header Missing
+                  /api/pacientes/1  [param: x-content-type-options]
+                  /expediente/1  [param: x-content-type-options]
+                  /login  [param: x-content-type-options]
+  Informational Session Management Response Identified
+                  /login  [param: session]
+  Informational User Agent Fuzzer
+                    [param: Header User-Agent]
+                  /login  [param: Header User-Agent]
+                  /mensajes  [param: Header User-Agent]
+
+Reportes guardados en /home/claude/pf/zap/reportes

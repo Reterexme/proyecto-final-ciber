@@ -1,0 +1,20 @@
+[a] ZAP 2.16.1 - nueva sesion para http://127.0.0.1:5001
+[b] Navegando la aplicacion a traves del proxy de ZAP (usuario ana.torres)
+[c] Spider
+    URLs encontradas: 14
+[d] Escaneo pasivo
+[d] Escaneo activo (puede tardar varios minutos)
+
+[e] Resumen de alertas para http://127.0.0.1:5001
+  Informational Session Management Response Identified
+                  /login  [param: session]
+                  /mensajes  [param: session]
+  Informational User Agent Fuzzer
+                    [param: Header User-Agent]
+                  /login  [param: Header User-Agent]
+                  /mensajes  [param: Header User-Agent]
+  Informational User Controllable HTML Element Attribute (Potential XSS)
+                  /login  [param: csrf]
+                  /mensajes  [param: csrf]
+
+Reportes guardados en /home/claude/pf/zap/reportes

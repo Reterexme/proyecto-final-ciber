@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Expediente clinico #{{ p.id }}</h2>
+<table>
+<tr><th>Nombre</th><td>{{ p.nombre }}</td></tr>
+<tr><th>Fecha de nacimiento</th><td>{{ p.fecha_nac }}</td></tr>
+<tr><th>Diagnostico</th><td>{{ p.diagnostico }}</td></tr>
+<tr><th>Alergias</th><td>{{ p.alergias }}</td></tr>
+<tr><th>Telefono</th><td>{{ p.telefono }}</td></tr>
+</table>
+{% endblock %}
